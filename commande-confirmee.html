@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Commande confirmée | Œil Trompé</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0c0a05;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(224, 108, 46, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .confirm-container {
+            max-width: 550px;
+            width: 100%;
+            background: #14100b;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.8), 0 0 0 1px rgba(255, 140, 50, 0.15);
+            overflow: hidden;
+            transition: transform 0.25s ease;
+            animation: fadeSlide 0.5s ease-out;
+        }
+
+        .confirm-container:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 30px 50px -15px rgba(0,0,0,0.9), 0 0 0 1px rgba(255, 120, 30, 0.3);
+        }
+
+        .confirm-header {
+            background: linear-gradient(135deg, #1f170f 0%, #0f0c07 100%);
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 3px solid #e06c2e;
+        }
+
+        .confirm-header .icon {
+            font-size: 4rem;
+            color: #ffcc33;
+            margin-bottom: 1rem;
+        }
+
+        .confirm-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffcc33, #e06c2e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .confirm-header p {
+            color: #c8aa7a;
+            font-size: 0.9rem;
+        }
+
+        .confirm-body {
+            padding: 2rem;
+        }
+
+        .order-card {
+            background: #1e1812;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #36281d;
+        }
+
+        .order-card h3 {
+            color: #e0b282;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .total-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffcc33;
+            margin: 1rem 0;
+        }
+
+        .info-message {
+            background: rgba(255, 204, 51, 0.1);
+            border-left: 3px solid #ffcc33;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .info-message i {
+            color: #ffcc33;
+            font-size: 1.2rem;
+        }
+
+        .info-message p {
+            color: #dbba95;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #b3511f, #e06c2e);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 3rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1f140c;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(95deg, #c55f24, #f07a38);
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(224, 108, 46, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #e06c2e;
+            padding: 0.9rem 2rem;
+            border-radius: 3rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #e06c2e;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(224, 108, 46, 0.15);
+            border-color: #f07a38;
+            color: #f09b5a;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 140, 0, 0.2);
+            color: #aa8b6b;
+            width: 100%;
+            max-width: 550px;
+        }
+
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(10px);}
+            100% { opacity: 1; transform: translateY(0);}
+        }
+
+        @media (max-width: 550px) {
+            .confirm-container {
+                border-radius: 1.5rem;
+            }
+            .confirm-body {
+                padding: 1.5rem;
+            }
+            .confirm-header h1 {
+                font-size: 1.5rem;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            .btn-primary, .btn-secondary {
+                justify-content: center;
+            }
+            .footer {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="confirm-container">
+    <div class="confirm-header">
+        <div class="icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <h1>Commande confirmée !</h1>
+        <p>Merci pour votre confiance</p>
+    </div>
+
+    <div class="confirm-body">
+        <div class="order-card">
+            <h3><i class="fas fa-receipt"></i> Récapitulatif</h3>
+            <div class="total-amount" id="orderTotal">0€</div>
+        </div>
+
+        <div class="info-message">
+            <i class="fas fa-truck"></i>
+            <p>Votre commande est en cours de préparation. Vous serez notifié dès qu'elle sera prête.</p>
+        </div>
+
+        <div class="btn-group">
+            <a href="index.php" class="btn-primary">
+                <i class="fas fa-home"></i> Retour à l'accueil
+            </a>
+            <a href="index.php#Menu" class="btn-secondary">
+                <i class="fas fa-utensils"></i> Commander à nouveau
+            </a>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>© 2024 Œil Trompé - Pâtisserie Illusion | Tous droits réservés</p>
+</footer>
+
+<script>
+    const total = localStorage.getItem('lastOrderTotal') || '0';
+    document.getElementById('orderTotal').textContent = parseFloat(total).toFixed(2) + ' DA';
+    localStorage.removeItem('lastOrderTotal');
+</script>
+
+</body>
+</html>

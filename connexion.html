@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil | Connexion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0c0a05;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        /* Container principal */
+        .main-container {
+            max-width: 500px;
+            width: 100%;
+            background: #14100b;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.8);
+            border: 1px solid rgba(224, 108, 46, 0.3);
+            overflow: hidden;
+        }
+
+        /* Header avec nom utilisateur */
+        .user-header {
+            background: linear-gradient(135deg, #1f170f, #0f0c07);
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid #e06c2e;
+        }
+
+        .user-header h2 {
+            color: #e0b282;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .user-header .greeting {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f09b5a, #e06c2e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-top: 0.3rem;
+        }
+
+        /* Formulaire */
+        .form-container {
+            padding: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            color: #e0b282;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: #1e1812;
+            border: 1.5px solid #36281d;
+            border-radius: 1rem;
+            padding: 0.9rem 1rem;
+            font-size: 1rem;
+            color: #f7ede3;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: #e06c2e;
+            box-shadow: 0 0 0 3px rgba(224, 108, 46, 0.2);
+        }
+
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(95deg, #b3511f, #e06c2e);
+            border: none;
+            padding: 0.9rem;
+            border-radius: 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1f140c;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-login:hover {
+            transform: scale(1.01);
+            background: linear-gradient(95deg, #c55f24, #f07a38);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #aa8b6b;
+        }
+
+        .register-link a {
+            color: #e06c2e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Zone après connexion */
+        .welcome-area {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .welcome-message {
+            background: #1e1812;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-message p {
+            color: #dbba95;
+            font-size: 1.1rem;
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 2px solid #e06c2e;
+            color: #e06c2e;
+            padding: 0.7rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-logout:hover {
+            background: #e06c2e;
+            color: #1f140c;
+        }
+
+        .btn-inscription {
+            display: inline-block;
+            background: linear-gradient(95deg, #b3511f, #e06c2e);
+            padding: 0.7rem 1.5rem;
+            border-radius: 2rem;
+            color: #1f140c;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+
+        .error-msg {
+            background: rgba(224, 108, 46, 0.2);
+            border-left: 4px solid #e06c2e;
+            padding: 0.7rem;
+            border-radius: 0.5rem;
+            color: #e0aa7c;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container" id="app">
+    <div class="user-header">
+        <h2>✧ ESPACE MEMBRE ✧</h2>
+        <div class="greeting" id="greetingText">
+            <!-- Le nom apparaîtra ici après connexion -->
+            Connexion
+        </div>
+    </div>
+
+    <!-- Zone formulaire de connexion (visible uniquement si déconnecté) -->
+    <div id="loginSection">
+        <div class="form-container">
+            <div id="loginError" class="error-msg" style="display: none;"></div>
+            
+            <div class="input-group">
+                <label>📧 Email</label>
+                <input type="email" id="loginEmail" placeholder="exemple@email.com">
+            </div>
+            
+            <div class="input-group">
+                <label>🔒 Mot de passe</label>
+                <input type="password" id="loginPassword" placeholder="••••••••">
+            </div>
+            
+            <button class="btn-login" id="loginBtn">Se connecter</button>
+            
+            <div class="register-link">
+                Pas encore de compte ? <a href="#" id="goToRegister">S'inscrire ici</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zone bienvenue (visible uniquement si connecté) -->
+    <div id="welcomeSection" style="display: none;">
+        <div class="welcome-area">
+            <div class="welcome-message">
+                <p>✨ Bienvenue dans ton espace ✨</p>
+                <p style="font-size: 1.3rem; margin-top: 0.5rem; color: #f09b5a;" id="userNameDisplay"></p>
+            </div>
+            <button class="btn-logout" id="logoutBtn">Se déconnecter</button>
+            <div style="margin-top: 1rem;">
+                <a href="inscription.html" class="btn-inscription">📝 Créer un nouveau compte</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // === GESTION DE LA CONNEXION ===
+    
+    // Récupérer les infos utilisateur stockées (inscription)
+    function getStoredUser() {
+        const user = localStorage.getItem('connectedUser');
+        if (user) {
+            return JSON.parse(user);
+        }
+        return null;
+    }
+
+    // Sauvegarder l'utilisateur connecté
+    function saveConnectedUser(firstName, lastName, email) {
+        const user = {
+            firstName: firstName,
+            lastName: lastName,
+            email: email,
+            isConnected: true
+        };
+        localStorage.setItem('connectedUser', JSON.stringify(user));
+    }
+
+    // Déconnexion
+    function logout() {
+        localStorage.removeItem('connectedUser');
+        updateUI();
+    }
+
+    // Vérifier les identifiants (comparaison avec les comptes enregistrés)
+    function checkCredentials(email, password) {
+        // Récupérer tous les comptes enregistrés
+        const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+        
+        // Chercher l'utilisateur avec cet email ET ce mot de passe
+        const foundUser = users.find(user => user.email === email && user.password === password);
+        
+        if (foundUser) {
+            // Connexion réussie
+            saveConnectedUser(foundUser.firstName, foundUser.lastName, foundUser.email);
+            return true;
+        }
+        return false;
+    }
+
+    // Mettre à jour l'interface (afficher formulaire ou bienvenue)
+    function updateUI() {
+        const connectedUser = getStoredUser();
+        const loginSection = document.getElementById('loginSection');
+        const welcomeSection = document.getElementById('welcomeSection');
+        const greetingText = document.getElementById('greetingText');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+        
+        if (connectedUser && connectedUser.isConnected) {
+            // Utilisateur connecté → afficher la zone de bienvenue
+            loginSection.style.display = 'none';
+            welcomeSection.style.display = 'block';
+            
+            // Afficher le prénom dans le header ET dans le message
+            const fullName = `${connectedUser.firstName} ${connectedUser.lastName}`;
+            greetingText.innerHTML = `👋 Bonjour ${connectedUser.firstName} !`;
+            userNameDisplay.innerHTML = `${fullName}<br><span style="font-size:0.9rem; color:#aa8b6b;">${connectedUser.email}</span>`;
+        } else {
+            // Utilisateur déconnecté → afficher formulaire
+            loginSection.style.display = 'block';
+            welcomeSection.style.display = 'none';
+            greetingText.innerHTML = 'Connexion';
+        }
+    }
+
+    // Tentative de connexion
+    function attemptLogin() {
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const errorDiv = document.getElementById('loginError');
+        
+        if (!email || !password) {
+            errorDiv.style.display = 'block';
+            errorDiv.innerHTML = '⚠️ Veuillez remplir tous les champs.';
+            return;
+        }
+        
+        if (checkCredentials(email, password)) {
+            // Connexion OK
+            errorDiv.style.display = 'none';
+            updateUI();
+            // Vider les champs
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        } else {
+            errorDiv.style.display = 'block';
+            errorDiv.innerHTML = '❌ Email ou mot de passe incorrect. Veuillez réessayer ou créer un compte.';
+        }
+    }
+
+    // === SIMULATION DE COMPTES DE TEST (au cas où aucun compte n'existe) ===
+    // Mais normalement, l'utilisateur doit d'abord s'inscrire sur la page inscription
+    // Pour que la démo fonctionne tout de suite, on ajoute un compte de démo si aucun compte n'existe
+    function initializeDemoAccount() {
+        const existingUsers = localStorage.getItem('registeredUsers');
+        if (!existingUsers) {
+            // Créer un compte de démonstration pour que l'utilisateur puisse tester tout de suite
+            const demoUser = {
+                firstName: "Amine",
+                lastName: "Benali",
+                email: "amine@test.com",
+                password: "123456"
+            };
+            localStorage.setItem('registeredUsers', JSON.stringify([demoUser]));
+            console.log("✅ Compte de démo créé : amine@test.com / 123456");
+        }
+    }
+
+    // Aller vers la page d'inscription
+    function goToRegisterPage() {
+        window.location.href = "inscription.html";
+    }
+
+    // Écouter les événements au chargement
+    document.addEventListener('DOMContentLoaded', () => {
+        initializeDemoAccount(); // Crée un compte test si besoin
+        updateUI();
+        
+        // Bouton de connexion
+        const loginBtn = document.getElementById('loginBtn');
+        if (loginBtn) {
+            loginBtn.addEventListener('click', attemptLogin);
+        }
+        
+        // Bouton déconnexion
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', logout);
+        }
+        
+        // Lien vers l'inscription
+        const registerLink = document.getElementById('goToRegister');
+        if (registerLink) {
+            registerLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                goToRegisterPage();
+            });
+        }
+        
+        // Permettre la connexion avec la touche Entrée
+        const emailInput = document.getElementById('loginEmail');
+        const pwdInput = document.getElementById('loginPassword');
+        
+        const handleEnter = (e) => {
+            if (e.key === 'Enter') {
+                attemptLogin();
+            }
+        };
+        
+        if (emailInput) emailInput.addEventListener('keypress', handleEnter);
+        if (pwdInput) pwdInput.addEventListener('keypress', handleEnter);
+    });
+</script>
+</body>
+</html>
